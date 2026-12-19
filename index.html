@@ -2,281 +2,73 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#eef1f6">
-<title>Accesos PC — Mis Archivos, Grabar voz y Cámara</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0d1117">
+<title>Accesos — Mis Archivos, Grabar voz y Cámara</title>
 <meta name="description" content="Accesos rápidos a Mis Archivos, Grabar voz y Cámara: enlaces y códigos QR para abrirlos desde cualquier equipo o celular.">
 <meta name="robots" content="index, follow">
 <style>
-  :root {
-    --fondo:#eef1f6; --tarjeta:#ffffff; --texto:#1c2230; --suave:#8a93a6; --linea:#e7ebf2;
-    --azul:#2f7cf6; --verde:#18b98a; --rojo:#ef6a5a; --morado:#7a5cf0;
-  }
-  * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
-  html { background:var(--fondo); }
+  :root { --fondo:#0d1117; --panel:#161b22; --panel2:#1c2430; --borde:#2a3341; --texto:#e6edf3; --suave:#8b9bb0; --azul:#4493f8; }
+  * { box-sizing:border-box; }
   body { margin:0; background:var(--fondo); color:var(--texto);
-         font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
-  .app { max-width:540px; margin:0 auto; padding:14px 14px calc(96px + env(safe-area-inset-bottom)); }
-
-  .barra { display:flex; align-items:center; gap:10px; padding:6px 2px 12px; }
-  .barra .logo { width:40px; height:40px; border-radius:12px; display:grid; place-items:center; font-size:20px;
-                 background:linear-gradient(145deg,#4b9bff,#2b6be6); color:#fff; box-shadow:0 4px 12px rgba(47,124,246,.3); }
-  .barra h1 { font-size:18px; margin:0; line-height:1.15; }
-  .barra .sub { display:block; font-size:12px; color:var(--suave); font-weight:400; }
-  .crece { flex:1; }
-  .icono-btn { width:38px; height:38px; border-radius:50%; border:none; background:var(--tarjeta); color:var(--texto);
-               font-size:17px; cursor:pointer; box-shadow:0 3px 10px rgba(20,30,60,.07); display:grid; place-items:center; }
-  .icono-btn.girando { animation:girar .7s ease; }
-  @keyframes girar { to { transform:rotate(360deg); } }
-
-  .buscar { display:flex; align-items:center; gap:8px; background:#e4e9f2; border-radius:999px; padding:10px 14px; margin-bottom:14px; }
-  .buscar input { flex:1; border:none; outline:none; background:transparent; font-size:14px; color:var(--texto); min-width:0; }
-  .buscar input::placeholder { color:#9aa4b8; }
-
-  .rejilla-iconos { display:grid; grid-template-columns:repeat(4, 1fr); gap:14px 6px; margin:2px 0 16px; }
-  .acceso { display:flex; flex-direction:column; align-items:center; gap:6px; text-decoration:none; color:var(--texto); }
-  .acceso .ico { width:58px; height:58px; border-radius:16px; display:grid; place-items:center; font-size:27px;
-                 box-shadow:0 6px 14px rgba(30,50,90,.14); }
-  .acceso span { font-size:12px; text-align:center; line-height:1.2; }
-  .g-azul   { background:linear-gradient(150deg,#54a7ff,#2b6be6); }
-  .g-rojo   { background:linear-gradient(150deg,#ff8a6b,#e4573f); }
-  .g-verde  { background:linear-gradient(150deg,#4fe0b0,#16b385); }
-  .g-gris   { background:linear-gradient(150deg,#9aa7bd,#6e7c95); }
-
-  .tarjeta { background:var(--tarjeta); border-radius:18px; padding:14px 16px; box-shadow:0 6px 20px rgba(20,30,60,.06); margin-bottom:14px; }
-  .tarjeta h2 { margin:0 0 10px; font-size:13px; font-weight:600; color:var(--suave); display:flex; align-items:center; }
-  .tarjeta h2 small { font-weight:400; }
-
-  .sist-fila { display:flex; align-items:center; gap:10px; }
-  .sist-check { width:30px; height:30px; border-radius:50%; background:var(--verde); color:#fff; display:grid; place-items:center;
-                font-size:16px; font-weight:700; flex:0 0 auto; }
-  .sist-check.mal { background:#9aa4b8; }
-  .sist-txt strong { display:block; font-size:15px; }
-  .sist-txt span { display:block; font-size:12px; color:var(--suave); margin-top:2px; }
-  .sist-datos { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:12px; }
-  .sist-celda { background:#f5f7fb; border-radius:12px; padding:9px 10px; text-align:center; }
-  .sist-celda b { display:block; font-size:15px; font-weight:600; }
-  .sist-celda span { display:block; font-size:11px; color:var(--suave); margin-top:2px; }
-
-  .medidores { display:grid; grid-template-columns:repeat(3, 1fr); gap:10px; margin-bottom:14px; }
-  .medidor { border-radius:18px; padding:12px; color:#fff; box-shadow:0 8px 18px rgba(30,50,90,.14); min-height:106px;
-             display:flex; flex-direction:column; justify-content:space-between; }
-  .medidor .nombre { font-size:12px; opacity:.9; display:flex; align-items:center; gap:4px; }
-  .medidor .valor { font-size:24px; font-weight:700; line-height:1.05; margin-top:4px; }
-  .medidor .detalle { font-size:11px; opacity:.85; margin-top:2px; }
-  .medidor .pista { height:5px; border-radius:99px; background:rgba(255,255,255,.32); margin-top:8px; overflow:hidden; }
-  .medidor .pista i { display:block; height:100%; width:0; background:#fff; border-radius:99px; transition:width .5s ease; }
-  .m-azul  { background:linear-gradient(150deg,#56a2ff,#2b6be6); }
-  .m-verde { background:linear-gradient(150deg,#3fd8a8,#12a37c); }
-  .m-morado{ background:linear-gradient(150deg,#9d84ff,#6a4de0); }
-
-  .qrs { display:grid; grid-template-columns:repeat(3, 1fr); gap:10px; }
-  .qr { background:var(--tarjeta); border-radius:16px; padding:10px 8px 9px; text-align:center; text-decoration:none; color:var(--texto);
-        box-shadow:0 6px 18px rgba(20,30,60,.06); display:flex; flex-direction:column; align-items:center; gap:6px; }
-  .qr img { width:100%; max-width:150px; aspect-ratio:1/1; height:auto; border-radius:8px; background:#fff; display:block; }
-  .qr span { font-size:12px; font-weight:500; }
-
-  .notas { color:var(--suave); font-size:12px; text-align:center; line-height:1.5; padding:2px 8px 4px; }
-  .notas p { margin:0 0 4px; }
-
-  .nav { position:fixed; left:0; right:0; bottom:0; z-index:5; background:rgba(255,255,255,.92);
-         backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); border-top:1px solid var(--linea);
-         padding:6px 8px calc(6px + env(safe-area-inset-bottom)); }
-  .nav-in { max-width:540px; margin:0 auto; display:grid; grid-template-columns:repeat(4, 1fr); }
-  .nav a { display:flex; flex-direction:column; align-items:center; gap:2px; padding:4px 0; text-decoration:none; color:var(--suave); font-size:10px; }
-  .nav a b { font-size:19px; line-height:1.1; font-weight:400; filter:grayscale(1); opacity:.65; }
-  .nav a.activa { color:var(--azul); font-weight:600; }
-  .nav a.activa b { filter:none; opacity:1; }
-
-  .oculto { display:none !important; }
-  @media (min-width:720px) {
-    .app { max-width:640px; }
-    .rejilla-iconos { gap:18px 10px; }
-  }
+         font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+         padding:34px 16px 56px; display:flex; flex-direction:column; align-items:center; gap:26px; }
+  header { text-align:center; max-width:640px; }
+  h1 { font-size:26px; margin:0 0 8px; }
+  p.suave { color:var(--suave); font-size:15px; margin:0; line-height:1.5; }
+  .rejilla { display:flex; flex-wrap:wrap; gap:20px; justify-content:center; width:100%; max-width:1080px; }
+  .caja { background:var(--panel); border:1px solid var(--borde); border-radius:18px; padding:18px;
+          width:300px; display:flex; flex-direction:column; align-items:center; gap:10px; }
+  .caja img.qr { width:240px; height:240px; background:#fff; border-radius:10px; padding:8px; }
+  .caja h2 { font-size:18px; margin:4px 0 0; }
+  .caja .nota { color:var(--suave); font-size:13px; }
+  .caja a.enlace { color:var(--azul); font-size:13px; word-break:break-all; text-align:center; text-decoration:none; }
+  .caja a.enlace:hover { text-decoration:underline; }
+  .boton { display:inline-block; background:var(--panel2); border:1px solid var(--borde); color:var(--texto);
+           border-radius:10px; padding:9px 14px; text-decoration:none; font-size:14px; }
+  footer { color:var(--suave); font-size:13px; text-align:center; max-width:640px; line-height:1.5; }
+  @media (max-width:360px) { .caja { width:100%; } .caja img.qr { width:200px; height:200px; } }
 </style>
 </head>
 <body>
-<div class="app">
 
-  <header class="barra">
-    <div class="logo">🗂️</div>
-    <div>
-      <h1>Accesos PC <span class="sub" id="equipo">Mis Archivos · Voz · Cámara</span></h1>
-    </div>
-    <span class="crece"></span>
-    <button class="icono-btn" id="btn-refrescar" title="Actualizar estado" aria-label="Actualizar estado">⟳</button>
-  </header>
+<header>
+  <h1>Accesos rápidos</h1>
+  <p class="suave">Abre las páginas desde cualquier equipo: escanea el QR con el celular o toca el enlace. Las tres guardan en el mismo disco del PC.</p>
+</header>
 
-  <label class="buscar">
-    <span aria-hidden="true">🔍</span>
-    <input id="buscar" type="search" placeholder="Buscar acceso" autocomplete="off">
-  </label>
+<div class="rejilla">
 
-  <nav class="rejilla-iconos" aria-label="Accesos">
-    <a class="acceso" data-busca="mis archivos fotos videos galeria media" href="https://mini-pc.tail26ccb2.ts.net/media/">
-      <span class="ico g-azul">📁</span><span>Mis Archivos</span>
-    </a>
-    <a class="acceso" data-busca="grabar voz audio microfono" href="https://mini-pc.tail26ccb2.ts.net/media/grabar">
-      <span class="ico g-rojo">🎙️</span><span>Grabar voz</span>
-    </a>
-    <a class="acceso" data-busca="camara fotos videos" href="https://mini-pc.tail26ccb2.ts.net/media/camara">
-      <span class="ico g-verde">📷</span><span>Cámara</span>
-    </a>
-    <a class="acceso" data-busca="qr codigos codigo escanear" href="#codigos-qr">
-      <span class="ico g-gris">
-        <svg viewBox="0 0 24 24" width="26" height="26" fill="#fff" aria-hidden="true"><path d="M3 3h8v8H3zm2 2v4h4V5zM13 3h8v8h-8zm2 2v4h4V5zM3 13h8v8H3zm2 2v4h4v-4zM13 13h3v3h-3zM18 13h3v3h-3zM13 18h3v3h-3zM18 18h3v3h-3z"/></svg>
-      </span><span>Códigos QR</span>
-    </a>
-  </nav>
+  <div class="caja">
+    <img class="qr" src="qr/qr-archivos.png" alt="Código QR de Mis Archivos">
+    <h2>Mis Archivos</h2>
+    <span class="nota">Fotos, videos y grabaciones · pide clave</span>
+    <a class="enlace" href="https://mini-pc.tail26ccb2.ts.net/media/">mini-pc.tail26ccb2.ts.net/media/</a>
+    <a class="boton" href="https://mini-pc.tail26ccb2.ts.net/media/">Abrir</a>
+  </div>
 
-  <section class="tarjeta" aria-live="polite">
-    <h2>Sistema <span class="crece"></span><small id="sist-hora">Consultando…</small></h2>
-    <div class="sist-fila">
-      <span class="sist-check" id="sist-check">✓</span>
-      <div class="sist-txt">
-        <strong id="sist-titulo">Consultando estado…</strong>
-        <span id="sist-detalle">Conectando con el PC</span>
-      </div>
-    </div>
-    <div class="sist-datos">
-      <div class="sist-celda"><b id="sist-arranque">—</b><span>Último arranque</span></div>
-      <div class="sist-celda"><b id="sist-marcha">—</b><span>En marcha</span></div>
-    </div>
-  </section>
+  <div class="caja">
+    <img class="qr" src="qr/qr-voz.png" alt="Código QR de Grabar voz">
+    <h2>Grabar voz</h2>
+    <span class="nota">Graba y guarda en el PC · sin clave</span>
+    <a class="enlace" href="https://mini-pc.tail26ccb2.ts.net/media/grabar">mini-pc.tail26ccb2.ts.net/media/grabar</a>
+    <a class="boton" href="https://mini-pc.tail26ccb2.ts.net/media/grabar">Abrir</a>
+  </div>
 
-  <section class="medidores" aria-label="Estado del PC">
-    <div class="medidor m-azul">
-      <div><div class="nombre">⚙️ CPU</div><div class="valor" id="cpu-val">—</div><div class="detalle" id="cpu-det">uso</div></div>
-      <div class="pista"><i id="cpu-barra"></i></div>
-    </div>
-    <div class="medidor m-verde">
-      <div><div class="nombre">🧠 RAM</div><div class="valor" id="ram-val">—</div><div class="detalle" id="ram-det">memoria</div></div>
-      <div class="pista"><i id="ram-barra"></i></div>
-    </div>
-    <div class="medidor m-morado">
-      <div><div class="nombre">💾 Disco</div><div class="valor" id="disco-val">—</div><div class="detalle" id="disco-det">espacio</div></div>
-      <div class="pista"><i id="disco-barra"></i></div>
-    </div>
-  </section>
-
-  <section id="codigos-qr" aria-label="Códigos QR">
-    <div class="tarjeta" style="padding:14px 12px">
-      <h2 style="padding:0 4px">Códigos QR</h2>
-      <div class="qrs">
-        <a class="qr" data-busca="qr mis archivos fotos videos" href="https://mini-pc.tail26ccb2.ts.net/media/">
-          <img src="qr/qr-archivos.png" alt="Código QR de Mis Archivos" loading="lazy">
-          <span>Mis Archivos</span>
-        </a>
-        <a class="qr" data-busca="qr grabar voz audio" href="https://mini-pc.tail26ccb2.ts.net/media/grabar">
-          <img src="qr/qr-voz.png" alt="Código QR de Grabar voz" loading="lazy">
-          <span>Grabar voz</span>
-        </a>
-        <a class="qr" data-busca="qr camara fotos videos" href="https://mini-pc.tail26ccb2.ts.net/media/camara">
-          <img src="qr/qr-camara.png" alt="Código QR de Cámara" loading="lazy">
-          <span>Cámara</span>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <footer class="notas">
-    <p>Para dejarlas como app en el celular: abre la página y elige <strong>Agregar a pantalla de inicio</strong> (iPhone: Compartir → Añadir a pantalla de inicio).</p>
-    <p>Si el PC está apagado o sin internet, los enlaces no responden.</p>
-  </footer>
+  <div class="caja">
+    <img class="qr" src="qr/qr-camara.png" alt="Código QR de Cámara">
+    <h2>Cámara</h2>
+    <span class="nota">Fotos y videos al instante · sin clave</span>
+    <a class="enlace" href="https://mini-pc.tail26ccb2.ts.net/media/camara">mini-pc.tail26ccb2.ts.net/media/camara</a>
+    <a class="boton" href="https://mini-pc.tail26ccb2.ts.net/media/camara">Abrir</a>
+  </div>
 
 </div>
 
-<nav class="nav" aria-label="Navegación">
-  <div class="nav-in">
-    <a class="activa" href="#"><b>🏠</b>Inicio</a>
-    <a href="https://mini-pc.tail26ccb2.ts.net/media/"><b>📁</b>Archivos</a>
-    <a href="https://mini-pc.tail26ccb2.ts.net/media/grabar"><b>🎙️</b>Voz</a>
-    <a href="https://mini-pc.tail26ccb2.ts.net/media/camara"><b>📷</b>Cámara</a>
-  </div>
-</nav>
+<footer>
+  <p>Para dejarlas como app en el celular: abre la página y elige <strong>Agregar a pantalla de inicio</strong> (iPhone: Compartir → Añadir a pantalla de inicio).</p>
+  <p>Si el PC está apagado o sin internet, los enlaces no responden.</p>
+</footer>
 
-<script>
-  const ESTADO = 'https://mini-pc.tail26ccb2.ts.net/media/api/estado';
-  const $ = (id) => document.getElementById(id);
-
-  function gb(bytes) {
-    const g = bytes / 1073741824;
-    return (g >= 100 ? Math.round(g) : g.toFixed(1).replace('.', ',')) + '';
-  }
-
-  function duracion(seg) {
-    const d = Math.floor(seg / 86400), h = Math.floor((seg % 86400) / 3600), m = Math.floor((seg % 3600) / 60);
-    if (d > 0) return d + ' d ' + h + ' h';
-    if (h > 0) return h + ' h ' + m + ' min';
-    return m + ' min';
-  }
-
-  function barra(id, pct) {
-    $(id).style.width = Math.max(0, Math.min(100, Math.round(pct))) + '%';
-  }
-
-  function pintar(d) {
-    $('sist-check').textContent = '✓';
-    $('sist-check').classList.remove('mal');
-    $('sist-titulo').textContent = 'Bueno';
-    $('sist-detalle').textContent = 'El PC está encendido y responde';
-    $('sist-arranque').textContent = new Date(d.arranque).toLocaleString('es-CO', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' });
-    $('sist-marcha').textContent = duracion(d.enMarcha);
-    $('sist-hora').textContent = 'Al día ' + new Date().toLocaleTimeString('es-CO', { hour: '2-digit', minute: '2-digit' });
-    $('equipo').textContent = (d.equipo || 'PC') + ' · Mis Archivos · Voz · Cámara';
-    $('cpu-val').textContent = d.cpu + '%';
-    $('cpu-det').textContent = d.nucleos + ' núcleos';
-    barra('cpu-barra', d.cpu);
-    const ramPct = d.ram.total ? Math.round(d.ram.usado / d.ram.total * 100) : 0;
-    $('ram-val').textContent = ramPct + '%';
-    $('ram-det').textContent = gb(d.ram.usado) + ' / ' + gb(d.ram.total) + ' GB';
-    barra('ram-barra', ramPct);
-    if (d.disco) {
-      const libre = Math.round(d.disco.libre / 1073741824);
-      $('disco-val').textContent = libre + ' GB';
-      $('disco-det').textContent = 'libre de ' + Math.round(d.disco.total / 1073741824) + ' GB';
-      barra('disco-barra', d.disco.total ? (1 - d.disco.libre / d.disco.total) * 100 : 0);
-    }
-  }
-
-  function sinSenal() {
-    $('sist-check').textContent = '!';
-    $('sist-check').classList.add('mal');
-    $('sist-titulo').textContent = 'Sin conexión';
-    $('sist-detalle').textContent = 'El PC está apagado o sin internet';
-    $('sist-hora').textContent = 'Sin datos';
-    $('sist-arranque').textContent = '—';
-    $('sist-marcha').textContent = '—';
-    $('cpu-val').textContent = '—'; $('cpu-det').textContent = 'uso'; barra('cpu-barra', 0);
-    $('ram-val').textContent = '—'; $('ram-det').textContent = 'memoria'; barra('ram-barra', 0);
-    $('disco-val').textContent = '—'; $('disco-det').textContent = 'espacio'; barra('disco-barra', 0);
-  }
-
-  async function actualizarEstado() {
-    const boton = $('btn-refrescar');
-    boton.classList.remove('girando'); void boton.offsetWidth; boton.classList.add('girando');
-    try {
-      const ctl = new AbortController();
-      const tope = setTimeout(() => ctl.abort(), 7000);
-      const r = await fetch(ESTADO, { signal: ctl.signal, cache: 'no-store' });
-      clearTimeout(tope);
-      if (!r.ok) throw new Error('http ' + r.status);
-      pintar(await r.json());
-    } catch (e) {
-      sinSenal();
-    }
-  }
-
-  $('buscar').addEventListener('input', () => {
-    const q = $('buscar').value.trim().toLowerCase();
-    document.querySelectorAll('[data-busca]').forEach((el) => {
-      el.classList.toggle('oculto', !!q && !el.dataset.busca.includes(q));
-    });
-  });
-  $('btn-refrescar').addEventListener('click', actualizarEstado);
-  document.addEventListener('visibilitychange', () => { if (!document.hidden) actualizarEstado(); });
-  actualizarEstado();
-  setInterval(actualizarEstado, 30000);
-</script>
 </body>
 </html>
